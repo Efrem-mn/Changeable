@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="pagination">
+            <button class="btn1" onclick="backBtn()"><img src="arrow-right.png"> Prev</button>
+<ul>
+  <li class="link active" data-value="1" onclick="activelink(event)">1</li>
+  <li class="link" data-value="2" onclick="activelink(event)">2</li>
+  <li class="link" data-value="3" onclick="activelink(event)">3</li>
+  <li class="link" data-value="4" onclick="activelink(event)">4</li>
+  <li class="link" data-value="5" onclick="activelink(event)">5</li>
+  <li class="link" data-value="6" onclick="activelink(event)">6</li>
+  <li class="link" data-value="7" onclick="activelink(event)">7</li>
+  <li class="link" data-value="8" onclick="activelink(event)">8</li>
+</ul>>
+
+            <button class="btn2" onclick="nextBtn()"><img src="arrow-right.png"> Next</button>
+        </div>
+    </div>
+
+<script>
+let links = document.getElementsByClassName("link");
+let currentValue = 1;
+
+function activelink(event) {
+    for (let i = 0; i < links.length; i++) {
+        links[i].classList.remove("active");
+    }
+    event.target.classList.add("active");
+    currentValue = parseInt(event.target.getAttribute("data-value"));
+    console.log("Current page:", currentValue);
+}
+
+function backBtn() {
+    if (currentValue > 1) {
+        for (let i = 0; i < links.length; i++) {
+            links[i].classList.remove("active");
+        }
+        currentValue--;
+        links[currentValue - 1].classList.add("active");
+        console.log("Current page:", currentValue);
+    }
+}
+
+function nextBtn() {
+    if (currentValue < links.length) {
+        for (let i = 0; i < links.length; i++) {
+            links[i].classList.remove("active");
+        }
+        currentValue++;
+        links[currentValue - 1].classList.add("active");
+        console.log("Current page:", currentValue);
+    }
+}
+
+</script>
+
+
+
+</body>
+</html>
